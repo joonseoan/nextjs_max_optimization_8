@@ -5,8 +5,9 @@ import { redirect } from 'next/navigation';
 
 import { storePost, updatePostLikeStatus } from '@/lib/posts';
 import { uploadImage } from '@/lib/cloudinary';
+import { ErrorState } from '@/components/post-form';
 
-export async function createPost(_: never, formData: FormData) {
+export async function createPost(prev: ErrorState, formData: FormData) {
   const title = formData.get('title')?.toString() || '';
   const image = formData.get('image') as File;
   const content = formData.get('content')?.toString() || '';
@@ -32,7 +33,7 @@ export async function createPost(_: never, formData: FormData) {
   let imageUrl: string;
 
   try {
-    imageUrl = await uploadImage(image) as string;
+    imageUrl = await uploadImage(image);
   } catch (error) {
     throw new Error(
       'Image upload failed, post was not created. Please try again later.'

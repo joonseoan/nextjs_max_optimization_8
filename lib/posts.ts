@@ -7,11 +7,11 @@ export interface PostData {
   imageUrl: string;
   title: string;
   content: string;
-  createdAt: string;
+  createdAt?: string;
   userId: number;
-  likes: number;
-  isLiked: boolean;
-  userFirstName: string;
+  likes?: number;
+  isLiked?: boolean;
+  userFirstName?: string;
 }
 
 export interface User {

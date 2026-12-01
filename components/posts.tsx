@@ -31,7 +31,7 @@ function Post({ post, action }: PostProps) {
           </div>
           <div>
             <form
-              action={action.bind(null, post.id)}
+              action={action.bind(null, post.id as number)}
               className={post.isLiked ? 'liked' : ''}
             >
               <LikeButton />
@@ -53,7 +53,7 @@ export default function Posts({ posts }: { posts: PostData[] }) {
     }
 
     const updatedPost = { ...prevPosts[updatedPostIndex] };
-    updatedPost.likes = updatedPost.likes + (updatedPost.isLiked ? -1 : 1);
+    updatedPost.likes = (updatedPost.likes as number) + (updatedPost.isLiked ? -1 : 1);
     updatedPost.isLiked = !updatedPost.isLiked;
     const newPosts = [...prevPosts];
     newPosts[updatedPostIndex] = updatedPost;
@@ -64,7 +64,7 @@ export default function Posts({ posts }: { posts: PostData[] }) {
     return <p>There are no posts yet. Maybe start sharing some?</p>;
   }
 
-  async function updatePost(postId:number) {
+  async function updatePost(postId: number) {
     updateOptimisticPosts(postId);
     await togglePostLikeStatus(postId);
   }
