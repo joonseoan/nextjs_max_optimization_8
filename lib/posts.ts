@@ -5,6 +5,7 @@ const db = new sql('posts.db');
 export interface PostData {
   id?: number;
   imageUrl: string;
+  image?: string;
   title: string;
   content: string;
   createdAt?: string;
@@ -83,7 +84,10 @@ export async function getPosts(maxNumber?: number) {
     ${limitClause}`);
 
   await new Promise((resolve) => setTimeout(resolve, 1000));
-  return maxNumber ? stmt.all(maxNumber) : stmt.all();
+  const posts = maxNumber ? stmt.all(maxNumber) : stmt.all();
+  console.log('posts: ', posts)
+
+  return posts;
 }
 
 export async function storePost(post: PostData) {
